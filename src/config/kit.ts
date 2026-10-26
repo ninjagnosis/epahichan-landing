@@ -2,8 +2,8 @@
 // config/site.ts: header, share cards, llms.txt and wording. The footer and the
 // blog pages are the site's own.
 import type { SiteKit } from '@ninjainfosys/site-kit/contract';
-import fontInter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import font600 from '@fontsource/poppins/files/poppins-latin-600-normal.woff2?url';
+import fontGeist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+import fontManrope from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import { products } from '../data/products';
 import { solutions } from '../data/solutions';
 import { orgJsonLd } from '../lib/page-meta';
@@ -28,7 +28,7 @@ export const kit: SiteKit = {
     orgJsonLd,
   },
   head: {
-    preloadFonts: [fontInter, font600],
+    preloadFonts: [fontGeist, fontManrope],
     icons: [
       { rel: 'icon', href: '/brand/epahichan-mark.svg', type: 'image/svg+xml' },
       { rel: 'icon', href: '/brand/epahichan-mark-32.png', sizes: '32x32', type: 'image/png' },
