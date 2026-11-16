@@ -1,0 +1,11 @@
+/* Generated from the brand document by bin/stage-brand.mjs. Do not edit. */
+:root {
+  --ramp-lift: #FF3A3E;
+  --ramp-base: #E31B23;
+  --ramp-ink: #B30712;
+  --ramp-deep: #6F0006;
+  --tint-stage-muted: #F2C9CB;
+  --tint-stage-line: #93353B;
+  --tint-hero-muted: #FBE3E4;
+  --tint-hero-line: #E8777D;
+}
