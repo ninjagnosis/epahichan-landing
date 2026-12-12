@@ -94,6 +94,7 @@ export const kit: SiteKit = {
       { slug: 'terms', title: 'Terms of service' },
       { slug: 'privacy', title: 'Privacy policy' },
       { slug: 'delete-account', title: 'Delete your account' },
+      { slug: 'verify', title: 'Verify a signed document' },
       { slug: '404', title: 'Page not found' },
       ...products.map((p) => ({ slug: `products/${p.slug}`, title: p.headline })),
       ...solutions.map((s) => ({ slug: `solutions/${s.slug}`, title: s.headline })),

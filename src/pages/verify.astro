@@ -1,0 +1,141 @@
+---
+import Base from '../layouts/Base.astro';
+import { breadcrumbJsonLd } from '../lib/seo';
+---
+<Base
+  title="Verify a signed document"
+  description="Check a PDF signed with ePahichan. Drop the file and see who signed it, when, and whether it was changed since. The file stays on your device."
+  path="/verify"
+  jsonLd={[breadcrumbJsonLd([{ name: 'Verify', path: '/verify' }])]}
+>
+  <section class="section">
+    <div class="wrap narrow">
+      <h1 data-enter>Verify a signed document</h1>
+      <p class="lead muted">Drop the PDF here. The check runs in your browser, so the file never leaves your device.</p>
+
+      <label class="drop" id="drop" for="file">
+        <span class="drop-title" id="drop-title">Choose a PDF or drop it here</span>
+        <span class="muted small" id="drop-sub">Up to 50 MB</span>
+        <input id="file" type="file" accept="application/pdf,.pdf" />
+      </label>
+
+      <div id="result" class="result" role="status" aria-live="polite" hidden></div>
+
+      <p class="muted small note">
+        This confirms that the document is unchanged since each signature was made and that the signature matches the signer's certificate.
+        It does not decide whether you should trust the signer.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const MAX = 50 * 1024 * 1024;
+  const input = document.getElementById('file') as HTMLInputElement;
+  const drop = document.getElementById('drop') as HTMLLabelElement;
+  const title = document.getElementById('drop-title') as HTMLElement;
+  const box = document.getElementById('result') as HTMLElement;
+
+  type Status = { index: number; valid: boolean; signer?: string; failure?: string };
+  type Engine = { verify: (pdf: Uint8Array) => { signatures: Status[] } };
+
+  let engine: Promise<Engine> | undefined;
+  // The verifier is a 1 MB module: it loads when the first file arrives, not with the page.
+  function load(): Promise<Engine> {
+    engine ??= (async () => {
+      const url = '/verify/wasm/epahichan_core_wasm.js';
+      const mod = await import(/* @vite-ignore */ url);
+      await mod.default('/verify/wasm/epahichan_core_wasm_bg.wasm');
+      return mod as Engine;
+    })();
+    return engine;
+  }
+
+  const why: Record<string, string> = {
+    digest_mismatch: 'The document was changed after this signature was made.',
+    signature_invalid: 'The signature does not match the signer’s certificate.',
+  };
+
+  async function sha256(bytes: Uint8Array): Promise<string> {
+    const digest = await crypto.subtle.digest('SHA-256', bytes);
+    return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  function line(text: string, className?: string): HTMLElement {
+    const p = document.createElement('p');
+    p.textContent = text;
+    if (className) p.className = className;
+    return p;
+  }
+
+  function show(...nodes: HTMLElement[]): void {
+    box.replaceChildren(...nodes);
+    box.hidden = false;
+  }
+
+  async function check(file: File): Promise<void> {
+    title.textContent = file.name;
+    if (file.size > MAX) return show(line('This file is larger than 50 MB.', 'bad'));
+    show(line('Checking…', 'muted'));
+    try {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const [hash, core] = await Promise.all([sha256(bytes), load()]);
+      const report = core.verify(bytes);
+      const out: HTMLElement[] = [];
+      if (report.signatures.length === 0) {
+        out.push(line('No signature found in this file.', 'bad head'));
+      } else {
+        const ok = report.signatures.every((s) => s.valid);
+        out.push(line(ok ? 'Signed, and unchanged since.' : 'This document does not check out.', ok ? 'good head' : 'bad head'));
+        for (const s of report.signatures) {
+          const row = document.createElement('div');
+          row.className = 'sig';
+          const name = /CN=([^,]+)/.exec(s.signer ?? '')?.[1] ?? s.signer ?? 'Unknown signer';
+          row.append(line(name, 'who'), line(s.valid ? 'Signature valid' : (why[s.failure ?? ''] ?? 'This signature could not be checked.'), s.valid ? 'good' : 'bad'));
+          out.push(row);
+        }
+      }
+      const h = document.createElement('div');
+      h.className = 'hash';
+      h.append(line('SHA-256 of this file', 'muted small'), line(hash, 'mono'));
+      out.push(h);
+      show(...out);
+    } catch {
+      show(line('This file could not be read as a PDF.', 'bad'));
+    }
+  }
+
+  input.addEventListener('change', () => input.files?.[0] && void check(input.files[0]));
+  for (const type of ['dragenter', 'dragover']) {
+    drop.addEventListener(type, (e) => { e.preventDefault(); drop.classList.add('over'); });
+  }
+  for (const type of ['dragleave', 'drop']) {
+    drop.addEventListener(type, () => drop.classList.remove('over'));
+  }
+  drop.addEventListener('drop', (e) => {
+    e.preventDefault();
+    const file = (e as DragEvent).dataTransfer?.files?.[0];
+    if (file) void check(file);
+  });
+</script>
+
+<style>
+  .narrow { max-width: 680px; }
+  h1 { margin-bottom: var(--space-4); }
+  .lead { margin: 0 0 var(--space-7); }
+  .drop { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-8) var(--space-5); border: 1.5px dashed var(--line); border-radius: 12px; text-align: center; cursor: pointer; transition: border-color 0.15s ease-out, background-color 0.15s ease-out; }
+  .drop:hover, .drop.over, .drop:focus-within { border-color: var(--link); }
+  .drop.over { background: var(--surface); }
+  .drop-title { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; color: var(--ink); overflow-wrap: anywhere; }
+  .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .result { margin-top: var(--space-6); display: grid; gap: var(--space-4); }
+  .result :global(.head) { font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; margin: 0; }
+  .result :global(.sig) { padding: var(--space-4) 0; border-top: 1px solid var(--line); display: grid; gap: var(--space-1); }
+  .result :global(.who) { font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+  .result :global(p) { margin: 0; }
+  .result :global(.good) { color: var(--ok); }
+  .result :global(.bad) { color: var(--bad); }
+  .result :global(.mono) { font-family: var(--font-mono); font-size: 14px; overflow-wrap: anywhere; }
+  .result :global(.hash) { border-top: 1px solid var(--line); padding-top: var(--space-4); display: grid; gap: var(--space-1); }
+  .note { margin-top: var(--space-7); max-width: var(--measure); }
+</style>
