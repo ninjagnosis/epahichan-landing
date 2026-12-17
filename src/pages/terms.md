@@ -36,7 +36,6 @@ ePahichan is a digital identity and digital signature app for Nepal. It is built
 
 - API access is given to an organization after NCC onboards it. Keep your keys on your server and never in an app or a public repository.
 - Test requests in the sandbox are not legal signatures.
-- You may not use the ID check API to look up people who have not asked you to, or to collect records. Each check is for a person who is dealing with you.
 
 ## What you must not do
 

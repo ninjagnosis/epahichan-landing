@@ -92,7 +92,6 @@ const term: Term = {
       id: 'epahichan',
       h: 'Citizenship and ePahichan',
       p: [
-        'The ePahichan ID check API checks a National ID number against name, gender and date of birth. It does not read a citizenship certificate. A business that holds a customer’s verified details can use them to request a certificate application through the Signing API.',
       ],
     },
   ],

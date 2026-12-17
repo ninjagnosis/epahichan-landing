@@ -149,7 +149,7 @@ One caution when you read the guidelines. They name the National ID Management C
 
 Biometric Update reported on 3 August 2026, citing the Kathmandu Post, that since early July 13 government agencies including the Department of Passports, banks, tax offices and immigration had trouble authenticating NINs on the National Identity Management Information System. New applicants were getting NINs, but their records were not being approved. Offices were told to continue serving people on enrolment confirmation pages. Banks could not update KYC records because NINs could not be verified. The director general said IT teams and the vendor were working on it, and expected full restoration the following week. We did not find a later report confirming it.
 
-For anyone building a process on NIN lookups, the lesson is plain. Design a fallback, such as a document check, and record which method you used. Our [ID check API](/products/id-check-api) takes a NIN, name, gender and date of birth in Bikram Sambat and returns match or no match. It depends on the national record being available, as any NIN check does. See also [eKYC](/glossary/ekyc) and [liveness detection](/glossary/liveness-detection).
+For anyone building a process on NIN lookups, the lesson is plain. Design a fallback, such as a document check, and record which method you used. See also [eKYC](/glossary/ekyc) and [liveness detection](/glossary/liveness-detection).
 
 ## What to do now
 

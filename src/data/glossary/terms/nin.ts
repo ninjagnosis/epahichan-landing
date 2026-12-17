@@ -85,7 +85,7 @@ const term: Term = {
       id: 'epahichan',
       h: 'NIN verification with ePahichan',
       p: [
-        'The ePahichan ID check API confirms a NIN in two calls: get a token, then send the four fields. Banks and other businesses use it during onboarding, and the same verified identity can lead to a [digital signature certificate](/glossary/digital-signature-certificate), so a customer can sign documents digitally without visiting a branch.',
+        'Banks and other businesses use it during onboarding, and the same verified identity can lead to a [digital signature certificate](/glossary/digital-signature-certificate), so a customer can sign documents digitally without visiting a branch.',
       ],
     },
   ],
@@ -95,10 +95,10 @@ const term: Term = {
     { q: 'How many digits is a NIN in Nepal?', a: 'A Nepali NIN has ten digits.' },
     { q: 'Is the NIN the same as the citizenship number?', a: 'No. The citizenship certificate has its own number. The NIN is a separate number given when a person enrols for the National ID, or at birth registration for children.' },
     { q: 'What does NIN card mean?', a: 'A NIN card usually means the National ID card, the smart card that carries a person’s National Identity Number, photo and personal details.' },
-    { q: 'Can a business check if a NIN is real?', a: 'Yes. A verification service such as an ID check API sends the NIN, name, gender and date of birth to the National ID system and gets back match or no match, without seeing the full record.' },
+    { q: 'Can a business check if a NIN is real?', a: 'Yes. A verification service sends the NIN, name, gender and date of birth to the National ID system and gets back match or no match, without seeing the full record.' },
   ],
   related: ['kyc', 'digital-signature-certificate', 'digital-signature'],
-  product: 'id-check-api',
+  product: 'signing-api',
 };
 
 export default term;

@@ -56,7 +56,7 @@ const term: Term = {
       id: 'common-mistakes',
       h: 'Common mistakes',
       p: [
-        'Typing the AD year into a BS field, for example 1993 for a BS date of birth, is the most common. Software can catch it, because a BS date of birth for an adult living today lies roughly between 1960 and 2085. Another mistake is mixing Devanagari and Latin digits. Some forms accept only one, and the ID check API expects Devanagari digits for the date.',
+        'Typing the AD year into a BS field, for example 1993 for a BS date of birth, is the most common. Software can catch it, because a BS date of birth for an adult living today lies roughly between 1960 and 2085. Another mistake is mixing Devanagari and Latin digits. Some forms expect Devanagari digits for the date.',
         'A third mistake is swapping day and month, since BS months have names and numbers that people write in different orders. Show the month by name in confirmations so a customer can spot an error before it becomes a no match.',
       ],
     },
@@ -88,7 +88,6 @@ const term: Term = {
       id: 'epahichan',
       h: 'BS dates and ePahichan',
       p: [
-        'The ePahichan [ID check API](/products/id-check-api) takes the date of birth in Bikram Sambat, along with NIN, name and gender, and answers match or no match.',
       ],
     },
   ],
@@ -100,7 +99,7 @@ const term: Term = {
     { q: 'Which calendar does the National ID use?', a: 'Dates of birth are recorded in Bikram Sambat.' },
   ],
   related: ['nin', 'national-id-card', 'citizenship-certificate', 'kyc'],
-  product: 'id-check-api',
+  product: 'signing-api',
 };
 
 export default term;

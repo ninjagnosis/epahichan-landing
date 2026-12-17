@@ -82,7 +82,6 @@ const term: Term = {
       id: 'epahichan',
       h: 'CDD and ePahichan',
       p: [
-        'The ePahichan [ID check API](/products/id-check-api) supports the identity step by returning match or no match for a National ID number, name, gender and date of birth. It does not do risk scoring or monitoring.',
       ],
     },
   ],

@@ -76,7 +76,7 @@ const term: Term = {
       id: 'epahichan',
       h: 'Video KYC and ePahichan',
       p: [
-        'ePahichan does not offer video KYC. The [ID check API](/products/id-check-api) confirms a National ID number with match or no match, and the app signs with a key kept in the phone’s secure hardware, unlocked by fingerprint or face.',
+        'ePahichan does not offer video KYC.',
       ],
     },
   ],

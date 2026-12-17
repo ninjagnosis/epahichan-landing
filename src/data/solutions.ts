@@ -30,7 +30,7 @@ export const solutions: Solution[] = [
       { h: 'Returns the signed PDF', p: 'Your core system receives the signed loan PDF by webhook, ready to store with the loan.' },
     ],
     limits: 'The Electronic Transactions Act excludes some instruments, including negotiable instruments and mortgage, bond and conveyance deeds. Sign those the way the law requires.',
-    products: ['signing-api', 'id-check-api'],
+    products: ['signing-api'],
     tags: ['banks', 'digital-signature'],
     faq: [
       { q: 'How does the borrower sign?', a: 'The borrower receives a code on their phone and signs the loan PDF with it. Your application starts the request with one API call.' },

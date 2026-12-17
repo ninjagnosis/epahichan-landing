@@ -76,7 +76,7 @@ const term: Term = {
       id: 'epahichan',
       h: 'Onboarding with ePahichan',
       p: [
-        'The [ID check API](/products/id-check-api) confirms National ID details with match or no match. With the [Signing API](/products/signing-api), a bank can draw a certificate application from KYC it already holds, and the customer then signs agreements on their phone. Signing keys stay in the phone’s secure hardware, unlocked by fingerprint or face.',
+        'Signing keys stay in the phone’s secure hardware, unlocked by fingerprint or face.',
       ],
     },
   ],

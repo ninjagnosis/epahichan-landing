@@ -181,7 +181,7 @@ A video call or photo match is only as good as its defences against that. See [l
 2. **Decide the policy under Section 40.** Write down which documents you accept with a digital signature, and which you do not.
 3. **Keep the paper list for excluded instruments.** Cheques, mortgage deeds, bonds and powers of attorney stay on paper.
 4. **Plan for a National ID outage.** In July and August 2026, NIN authentication failed at 13 agencies and banks could not update KYC, as [Biometric Update reported](https://www.biometricupdate.com/202608/nepals-national-id-outage-disrupts-passports-banking-and-government-services). Keep a document-check fallback and record which method you used.
-5. **Use the KYC you already hold.** The Controller's banking route is built for that. The ePahichan [ID check API](/products/id-check-api) takes a NIN, name, gender and date of birth and returns match or no match, and the [banks and lenders page](/solutions/banks-lenders) describes how a certificate application can be drawn from KYC the bank already holds.
+5. **Use the KYC you already hold.** The Controller's banking route is built for that. The [banks and lenders page](/solutions/banks-lenders) describes how a certificate application can be drawn from KYC the bank already holds.
 6. **Check dates on every notice.** Declaration deadlines and wallet link dates fell around the end of Ashwin 2083, and notices may extend them.
 
 *This post summarises public sources and is not legal advice. NRB's unified directive is long and changes often. Read the current text for your institution's licence class.*

@@ -105,49 +105,6 @@ export const products: Product[] = [
       { q: 'How do I get access?', a: 'NCC onboards your organization first, then your developers join. Write to us and we will start it.' },
     ],
   },
-  {
-    slug: 'id-check-api',
-    name: 'ID check API',
-    short: 'Check a person’s National ID details with two calls. The answer is match or no match.',
-    seoTitle: 'National ID verification API for Nepal',
-    headline: 'Check a National ID in two calls',
-    description: 'Send what a person says is true and the National ID system replies match or no match. No record comes back. Two calls: get a token, then verify.',
-    tags: ['identity', 'developers'],
-    gets: [
-      'Match or no match, never the record itself',
-      'Four fields: NIN, full name, gender and date of birth',
-      'Tokens last 30 minutes, so one token serves many checks',
-      'Called from your server, so credentials never reach an app',
-    ],
-    how: [
-      { h: 'Get a token', p: 'Your server sends its client ID and password and receives a token valid for 30 minutes.' },
-      { h: 'Verify the details', p: 'Send the NIN, full name, gender and date of birth in Bikram Sambat, with the token.' },
-      { h: 'Read the answer', p: 'The reply is match or no match. It never says which field was wrong.' },
-    ],
-    specs: [
-      ['Fields', 'nin, fullName, gender, dobLoc'],
-      ['nin', '10 digits, no dashes'],
-      ['Date of birth', 'Bikram Sambat, Devanagari digits'],
-      ['Reply', 'detailMatch: true or false'],
-      ['Token life', '30 minutes'],
-      ['Where to call from', 'Your server'],
-    ],
-    code: `curl -H "Authorization: Bearer $TOKEN" \\
-  -H "Content-Type: application/json" \\
-  -d '{ "nin": "1234567890",
-        "fullName": "Sita Sharma",
-        "gender": "F",
-        "dobLoc": "२०५८-०५-१२" }' \\
-  https://verify-nin-citizenportal.donidcr.gov.np/api/nin/verify
-
-{ "detailMatch": true }`,
-    faq: [
-      { q: 'Do I get the person’s record back?', a: 'No. You send what the person says is true and receive match or no match. No record comes back.' },
-      { q: 'Why does a wrong field not say which one was wrong?', a: 'The answer is deliberately a single yes or no, so the check cannot be used to discover someone’s details by trial.' },
-      { q: 'What if one of the four fields is missing?', a: 'All four must be sent. If any is missing the answer is no match.' },
-      { q: 'How do I get access?', a: 'Write to Ninja Infosys at info@ninjainfosys.com or 01-5922361.' },
-    ],
-  },
 ];
 
 export const productBySlug = (slug: string) => products.find((p) => p.slug === slug);

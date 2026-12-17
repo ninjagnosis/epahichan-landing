@@ -86,7 +86,6 @@ const term: Term = {
       id: 'epahichan',
       h: 'The card and ePahichan',
       p: [
-        'The ePahichan ID check API takes the NIN, name, gender and Bikram Sambat date of birth and answers match or no match. It does not read the card itself and no record comes back.',
       ],
     },
   ],
@@ -98,7 +97,7 @@ const term: Term = {
     { q: 'What if I lose my National ID card?', a: 'Your NIN stays the same. Apply for a replacement through the National ID office. Procedures and fees can change.' },
   ],
   related: ['nin', 'citizenship-certificate', 'kyc', 'digital-identity'],
-  product: 'id-check-api',
+  product: 'signing-api',
 };
 
 export default term;

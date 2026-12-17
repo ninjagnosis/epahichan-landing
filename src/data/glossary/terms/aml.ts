@@ -81,7 +81,7 @@ const term: Term = {
       id: 'epahichan',
       h: 'AML and ePahichan',
       p: [
-        'ePahichan is not an AML monitoring system. The ID check API answers match or no match for a National ID number, which a business can use as one step in its own checks.',
+        'ePahichan is not an AML monitoring system.',
       ],
     },
   ],

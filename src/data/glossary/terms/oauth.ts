@@ -83,7 +83,6 @@ const term: Term = {
       id: 'epahichan',
       h: 'Tokens at ePahichan',
       p: [
-        'The [ID check API](/products/id-check-api) follows a similar pattern: your server sends its client ID and password and receives a token valid for 30 minutes, then sends the token with each verification. One token serves many checks.',
       ],
     },
   ],
@@ -94,7 +93,7 @@ const term: Term = {
     { q: 'Is OAuth a login system?', a: 'OAuth is about authorisation. Login on top of it uses OpenID Connect.' },
   ],
   related: ['api-key', 'webhook', 'digital-identity', 'otp'],
-  product: 'id-check-api',
+  product: 'signing-api',
 };
 
 export default term;

@@ -81,7 +81,7 @@ const term: Term = {
       id: 'epahichan',
       h: 'Keys at ePahichan',
       p: [
-        'The [Signing API](/products/signing-api) has sandbox and test keys, so you build before going live. The [ID check API](/products/id-check-api) uses a client ID and password to get a token valid for 30 minutes, and is called from your server so credentials never reach an app.',
+        'The [Signing API](/products/signing-api) has sandbox and test keys, so you build before going live.',
       ],
     },
   ],

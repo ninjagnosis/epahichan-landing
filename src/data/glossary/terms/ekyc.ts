@@ -93,7 +93,6 @@ const term: Term = {
       id: 'epahichan',
       h: 'eKYC with ePahichan',
       p: [
-        'The ePahichan [ID check API](/products/id-check-api) takes a NIN, name, gender and Bikram Sambat date of birth and returns match or no match, with no record returned. A bank that already holds KYC can also use it to draw a certificate application for the Signing API, so the customer does not repeat the process.',
       ],
     },
   ],
@@ -105,7 +104,7 @@ const term: Term = {
     { q: 'Does eKYC need a selfie?', a: 'Not always. Some flows check an ID number only, while others add a selfie or video for presence.' },
   ],
   related: ['kyc', 'nin', 'video-kyc', 'digital-onboarding'],
-  product: 'id-check-api',
+  product: 'signing-api',
 };
 
 export default term;
